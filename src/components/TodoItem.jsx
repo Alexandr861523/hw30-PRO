@@ -1,6 +1,9 @@
 import { useDispatch } from 'react-redux';
 
-import { deleteTodo } from '../redux/actions';
+
+import {
+    deleteTodo
+} from '../redux/todoSlice';
 
 function TodoItem({ todo }) {
 

@@ -1,5 +1,14 @@
-import { createStore } from 'redux';
+import {
+    configureStore,
+} from '@reduxjs/toolkit';
 
-import reducer from './reducer';
+import todoReducer
+    from './todoSlice';
 
-export const store = createStore(reducer);
+export const store =
+    configureStore({
+
+        reducer: {
+            todos: todoReducer,
+        },
+    });

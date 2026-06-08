@@ -1,14 +1,17 @@
 import { useDispatch } from 'react-redux';
 import { useSelector } from 'react-redux';
 
-import { clearTodos } from '../redux/actions';
+import {
+    clearTodos
+} from '../redux/todoSlice';
 
 function Footer() {
 
     const dispatch = useDispatch();
 
-    const todos = useSelector(
-        state => state.todos
+    const todos =
+    useSelector(
+        state => state.todos.todos
     );
 
     return (
