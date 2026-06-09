@@ -2,23 +2,29 @@ import { useState } from 'react';
 
 import { useDispatch } from 'react-redux';
 
-import {
-    addTodo
-} from '../redux/todoSlice';
+import { addTodo } from '../redux/todoSlice';
 
 function TodoForm() {
 
     const [text, setText] = useState('');
+    const [error, setError] = useState('');
 
     const dispatch = useDispatch();
 
     function handleAdd() {
 
         if (!text.trim()) {
+
+            setError(
+                'Todo cannot be empty'
+            );
+
             return;
         }
 
         dispatch(addTodo(text));
+
+        setError('');
 
         setText('');
     }
@@ -27,6 +33,7 @@ function TodoForm() {
         <div className="todo-form">
 
             <input
+                aria-label="todo-input"
                 type="text"
                 value={text}
                 placeholder="Enter todo..."
@@ -35,9 +42,17 @@ function TodoForm() {
                 }
             />
 
-            <button onClick={handleAdd}>
+            <button
+                onClick={handleAdd}
+            >
                 Add
             </button>
+
+            {error && (
+                <p>
+                    {error}
+                </p>
+            )}
 
         </div>
     );
